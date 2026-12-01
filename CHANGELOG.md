@@ -1,5 +1,27 @@
 # Change Log
 
+[Compare changes](https://github.com/stacksjs/dynamodb-tooling/compare/v0.3.6...v0.3.7)
+
+## 🐛 Bug Fixes
+
+- make contributor Git hooks opt-in ([3a27bdd](https://github.com/stacksjs/dynamodb-tooling/commit/3a27bdd)) _(by Chris Breuer)_ ([stacksjs/stacks#3383](https://github.com/stacksjs/stacks/issues/3383))
+- **docs**: use the config keys bunpress actually has ([d038fd0](https://github.com/stacksjs/dynamodb-tooling/commit/d038fd0)) _(by Chris)_
+
+## 💚 Continuous Integration
+
+- name the Pantry publish token PANTRY_TOKEN ([06b328f](https://github.com/stacksjs/dynamodb-tooling/commit/06b328f)) _(by Chris)_
+
+## 🔧 Chores
+
+- run bun-git-hooks and @stacksjs/logsmith, not the unrelated npm 'git-hooks' and 'logsmith' ([8fb4e06](https://github.com/stacksjs/dynamodb-tooling/commit/8fb4e06)) _(by Chris)_
+- release through @stacksjs/bumpx, not the unrelated npm 'bumpx' ([07a1c35](https://github.com/stacksjs/dynamodb-tooling/commit/07a1c35)) _(by Chris)_
+- **deps**: move to TypeScript 7 ([d922d41](https://github.com/stacksjs/dynamodb-tooling/commit/d922d41)) _(by Chris)_
+
+## Contributors
+
+- _Chris_
+- _Chris Breuer_
+
 [Compare changes](https://github.com/stacksjs/dynamodb-tooling/compare/v0.3.2...HEAD)
 
 ## 🧹 Chores
