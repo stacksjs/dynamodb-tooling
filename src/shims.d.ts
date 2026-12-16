@@ -1,11 +1,11 @@
 declare module 'cac' {
   export class CAC {
     constructor(name?: string)
-    command(name: string, description?: string): any
+    command(name: string, description?: string): unknown
     help(): this
     version(version: string): this
-    parse(argv?: string[]): any
-    option(name: string, description?: string, config?: any): this
+    parse(argv?: string[]): { args: readonly string[], options: Record<string, unknown> }
+    option(name: string, description?: string, config?: Record<string, unknown>): this
   }
   export function cac(_name?: string): CAC
   export default cac
@@ -13,7 +13,7 @@ declare module 'cac' {
 
 declare module 'debug' {
   interface Debug {
-    (formatter: string, ...args: any[]): void
+    (formatter: string, ...args: unknown[]): void
     enabled: boolean
     namespace: string
   }

@@ -67,7 +67,7 @@ export interface TypedQueryBuilder<
     value: Attributes<TModel>[K],
   ) => TypedQueryBuilder<TModel, TSelected, TWith>) & (<K extends keyof Attributes<TModel>>(
     key: K,
-    operator: WhereOperator,
+    operator: ValidOperatorFor<Attributes<TModel>[K]>,
     value: Attributes<TModel>[K],
   ) => TypedQueryBuilder<TModel, TSelected, TWith>) & ((
     conditions: Partial<Attributes<TModel>>,
@@ -81,7 +81,7 @@ export interface TypedQueryBuilder<
     value: Attributes<TModel>[K],
   ) => TypedQueryBuilder<TModel, TSelected, TWith>) & (<K extends keyof Attributes<TModel>>(
     key: K,
-    operator: WhereOperator,
+    operator: ValidOperatorFor<Attributes<TModel>[K]>,
     value: Attributes<TModel>[K],
   ) => TypedQueryBuilder<TModel, TSelected, TWith>)
 
@@ -93,7 +93,7 @@ export interface TypedQueryBuilder<
     value: Attributes<TModel>[K],
   ) => TypedQueryBuilder<TModel, TSelected, TWith>) & (<K extends keyof Attributes<TModel>>(
     key: K,
-    operator: WhereOperator,
+    operator: ValidOperatorFor<Attributes<TModel>[K]>,
     value: Attributes<TModel>[K],
   ) => TypedQueryBuilder<TModel, TSelected, TWith>)
 

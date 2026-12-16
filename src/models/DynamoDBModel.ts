@@ -136,22 +136,52 @@ export interface QueryResponse {
   }
 }
 
-export interface BatchWriteOperation {
-  type: 'put' | 'delete'
-  item?: DynamoDBItem
-  key?: Record<string, DynamoDBItem[string]>
-}
+export type BatchWriteOperation =
+  | {
+    type: 'put'
+    item: DynamoDBItem
+    key?: never
+  }
+  | {
+    type: 'delete'
+    key: Record<string, DynamoDBItem[string]>
+    item?: never
+  }
 
-export interface TransactWriteOperation {
-  type: 'put' | 'update' | 'delete' | 'conditionCheck'
-  tableName: string
-  item?: DynamoDBItem
-  key?: Record<string, DynamoDBItem[string]>
-  updateExpression?: string
-  conditionExpression?: string
-  expressionAttributeNames?: Record<string, string>
-  expressionAttributeValues?: Record<string, DynamoDBItem[string]>
-}
+export type TransactWriteOperation =
+  | {
+    type: 'put'
+    tableName: string
+    item: DynamoDBItem
+    conditionExpression?: string
+    expressionAttributeNames?: Record<string, string>
+    expressionAttributeValues?: Record<string, DynamoDBItem[string]>
+  }
+  | {
+    type: 'update'
+    tableName: string
+    key: Record<string, DynamoDBItem[string]>
+    updateExpression: string
+    conditionExpression?: string
+    expressionAttributeNames?: Record<string, string>
+    expressionAttributeValues?: Record<string, DynamoDBItem[string]>
+  }
+  | {
+    type: 'delete'
+    tableName: string
+    key: Record<string, DynamoDBItem[string]>
+    conditionExpression?: string
+    expressionAttributeNames?: Record<string, string>
+    expressionAttributeValues?: Record<string, DynamoDBItem[string]>
+  }
+  | {
+    type: 'conditionCheck'
+    tableName: string
+    key: Record<string, DynamoDBItem[string]>
+    conditionExpression: string
+    expressionAttributeNames?: Record<string, string>
+    expressionAttributeValues?: Record<string, DynamoDBItem[string]>
+  }
 
 // ============================================================================
 // Model Registry and Client Storage
@@ -330,7 +360,9 @@ export abstract class DynamoDBModel {
   /**
    * Get original attribute value(s)
    */
-  getOriginal(key?: string): unknown | JSObject {
+  getOriginal(): JSObject
+  getOriginal(key: string): unknown
+  getOriginal(key?: string): unknown {
     if (key) {
       return this._original[key]
     }
